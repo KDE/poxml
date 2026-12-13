@@ -884,10 +884,13 @@ static MsgList parseContents(const QString &contents)
     return handler.getList();
 }
 
-MsgList parseXML(const char *filename)
+std::optional<MsgList> parseXML(const char *filename)
 {
     QFile xmlFile(QFile::decodeName(filename));
-    xmlFile.open(QIODevice::ReadOnly);
+    if (!xmlFile.open(QIODevice::ReadOnly)) {
+        qWarning("Cannot open '%s': %s", qPrintable(xmlFile.fileName()), qPrintable(xmlFile.errorString()));
+        return std::nullopt;
+    }
 
     QByteArray ccontents = xmlFile.readAll();
     xmlFile.close();

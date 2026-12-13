@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <iostream>
 #include <assert.h>
+#include <utility>
 
 #include <QFile>
 #include <QList>
@@ -63,7 +64,11 @@ int main( int argc, char **argv )
         ::exit(1);
     }
 
-    MsgList english = parseXML(argv[1]);
+    auto parsedEnglish = parseXML(argv[1]);
+    if (!parsedEnglish) {
+        return 1;
+    }
+    MsgList english = std::move(*parsedEnglish);
     MsgList translated;
 
     if (!readAndIteratePO(argv[2], &po_msg_handler_cerr,
@@ -86,7 +91,10 @@ int main( int argc, char **argv )
     }
 
     QFile xml(QFile::decodeName(argv[1]));
-    xml.open(QIODevice::ReadOnly);
+    if (!xml.open(QIODevice::ReadOnly)) {
+        qWarning("Cannot open '%s': %s", qPrintable(xml.fileName()), qPrintable(xml.errorString()));
+        return 1;
+    }
     QTextStream ds(&xml);
     ds.setEncoding(QStringConverter::Utf8);
     QString xml_text = ds.readAll();
