@@ -4,6 +4,7 @@
 #include "gettextpoutils.h"
 #include <stdlib.h>
 #include <iostream>
+#include <utility>
 #include <qfileinfo.h>
 #include <qdatetime.h>
 
@@ -18,7 +19,11 @@ int main( int argc, char **argv )
         exit(1);
     }
 
-    MsgList english = parseXML(argv[1]);
+    auto parsedEnglish = parseXML(argv[1]);
+    if (!parsedEnglish) {
+        return 1;
+    }
+    MsgList english = std::move(*parsedEnglish);
 
     QMap<QString, int> msgids;
     int index = 0;

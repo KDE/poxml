@@ -2,6 +2,7 @@
 #include "gettextpoutils.h"
 #include <stdlib.h>
 #include <iostream>
+#include <utility>
 
 #include <QList>
 #include <QSet>
@@ -64,8 +65,16 @@ int main( int argc, char **argv )
         exit(1);
     }
 
-    MsgList english = parseXML(argv[1]);
-    MsgList translated = parseXML(argv[2]);
+    auto parsedEnglish = parseXML(argv[1]);
+    if (!parsedEnglish) {
+        return 1;
+    }
+    auto parsedTranslated = parseXML(argv[2]);
+    if (!parsedTranslated) {
+        return 1;
+    }
+    MsgList english = std::move(*parsedEnglish);
+    MsgList translated = std::move(*parsedTranslated);
 
     int indexTranslated = 0;
     for (int i = 0; i < english.length() && indexTranslated < translated.length(); )

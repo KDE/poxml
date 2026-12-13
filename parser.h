@@ -6,6 +6,8 @@
 #include <QList>
 #include <QRegularExpression>
 
+#include <optional>
+
 class QXmlStreamAttributes;
 
 struct BlockInfo {
@@ -125,6 +127,6 @@ private:
     QRegularExpression do_not_split_reg;
 };
 
-MsgList parseXML(const char *filename);
+std::optional<MsgList> parseXML(const char *filename);
 
 #endif
