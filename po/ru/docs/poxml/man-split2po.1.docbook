@@ -34,7 +34,7 @@
 >split2po</command
 ></refname>
 <refpurpose
->Создаёт PO-файл, основываясь на оригинальном и переведенном файлах в формате DocBook XML</refpurpose>
+>Создаёт PO-файл, основываясь на оригинальном и переведённом файлах в формате DocBook XML</refpurpose>
 </refnamediv>
 
 <refsynopsisdiv>
